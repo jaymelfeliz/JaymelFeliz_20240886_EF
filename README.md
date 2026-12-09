@@ -20,7 +20,7 @@
 ---
 
 ## 1. Propósito y Objetivos del Laboratorio
-<img width="457" height="187" alt="Captura de pantalla 2026-12-09 093324" src="https://github.com/user-attachments/assets/3a17aff0-b9e7-406b-9c2e-fee8f7069ff4" />
+<img width="864" height="466" alt="imagen" src="https://github.com/user-attachments/assets/60ee3a29-d7e6-4206-a289-32fe4115976b" />
 
 El propósito de esta práctica es demostrar en un entorno controlado y aislado de GNS3 la vulnerabilidad inherente del enrutamiento IP tradicional frente a la suplantación de direcciones de origen (**IP Spoofing**), así como implementar y validar controles perimetrales de defensa en profundidad sobre Cisco IOS.
 
@@ -34,7 +34,7 @@ El propósito de esta práctica es demostrar en un entorno controlado y aislado 
 ---
 
 ## 2. Topología de Red y Arquitectura
-<img width="457" height="187" alt="Captura de pantalla 2026-12-09 093324" src="https://github.com/user-attachments/assets/cece8aef-3f14-4af1-9a15-4d7e2017a274" />
+<img width="864" height="466" alt="imagen" src="https://github.com/user-attachments/assets/6cd34143-a213-4d9a-8c8c-8731d77ac7ad" />
 
 La arquitectura consta de dos dominios de red interconectados mediante dos enrutadores Cisco (`R-Edge-20240886` y `R-Core-20240886`) y un switch Capa 2 (`SW-20240886`):
 
