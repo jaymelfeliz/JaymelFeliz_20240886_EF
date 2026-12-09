@@ -22,6 +22,13 @@
 ## 1. Propósito y Objetivos del Laboratorio
 <img width="864" height="466" alt="imagen" src="https://github.com/user-attachments/assets/60ee3a29-d7e6-4206-a289-32fe4115976b" />
 
+Examen Final: ataque y mitigación
+
+Escenario: Los routers aceptan paquetes con direcciones de origen que no corresponden a la red de donde llegan.
+
+Equipos de red: 2 routers y 1 switch.
+Equipos finales: 1 servidor, 1 PC usuario y 1 equipo atacante (Kali Linux).
+
 El propósito de esta práctica es demostrar en un entorno controlado y aislado de GNS3 la vulnerabilidad inherente del enrutamiento IP tradicional frente a la suplantación de direcciones de origen (**IP Spoofing**), así como implementar y validar controles perimetrales de defensa en profundidad sobre Cisco IOS.
 
 ### Objetivos Específicos
