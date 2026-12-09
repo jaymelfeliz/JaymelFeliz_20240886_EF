@@ -21,6 +21,7 @@
 ---
 
 ## 1. Propósito y Objetivos del Laboratorio
+<img width="457" height="187" alt="Captura de pantalla 2026-12-09 093324" src="https://github.com/user-attachments/assets/3a17aff0-b9e7-406b-9c2e-fee8f7069ff4" />
 
 El propósito de esta práctica es demostrar en un entorno controlado y aislado de GNS3 la vulnerabilidad inherente del enrutamiento IP tradicional frente a la suplantación de direcciones de origen (**IP Spoofing**), así como implementar y validar controles perimetrales de defensa en profundidad sobre Cisco IOS.
 
@@ -34,6 +35,7 @@ El propósito de esta práctica es demostrar en un entorno controlado y aislado 
 ---
 
 ## 2. Topología de Red y Arquitectura
+<img width="457" height="187" alt="Captura de pantalla 2026-12-09 093324" src="https://github.com/user-attachments/assets/cece8aef-3f14-4af1-9a15-4d7e2017a274" />
 
 La arquitectura consta de dos dominios de red interconectados mediante dos enrutadores Cisco (`R-Edge-20240886` y `R-Core-20240886`) y un switch Capa 2 (`SW-20240886`):
 
@@ -96,28 +98,28 @@ Para remediar la vulnerabilidad en la frontera de red, se aplicaron dos controle
 
 ### 6.1. Antes: Conectividad Base Legítima
 Verificación de direccionamiento IP en los equipos de red y pruebas de ping exitosas desde `PC1-User` (`10.8.10.10`) y `Kali-Attacker` (`10.8.10.20`) hacia `SRV-Destino` (`172.16.86.10`) antes de iniciar el ataque.
+<img width="553" height="174" alt="imagen" src="https://github.com/user-attachments/assets/52b68cc9-3f15-4df2-80f5-43a0b592d620" />
+<img width="664" height="166" alt="imagen" src="https://github.com/user-attachments/assets/9ec28f6c-fdc1-419d-920e-1844cf3b30e7" />
+<img width="724" height="192" alt="imagen" src="https://github.com/user-attachments/assets/d83635fc-ab97-49db-a087-c0fbe1859840" />
 
-![Conectividad Base Antes del Ataque](images/02-conectividad-base-antes.png)
 
 ### 6.2. Durante el Ataque: Envío y Captura de IP Falsificada (`10.8.99.50`)
 Ejecución de `hping3 -1 -c 5 -a 10.8.99.50 172.16.86.10` desde Kali Linux junto con la captura en vivo mediante `tcpdump` en `SRV-Destino`, evidenciando la recepción de los paquetes con origen falsificado.
-
-![Ataque IP Spoofing Capturado en Destino](images/03-ataque-ip-spoofing-vivo.png)
+<img width="920" height="303" alt="Captura de pantalla 2026-12-09 093234" src="https://github.com/user-attachments/assets/da02cedd-f947-4919-a11b-f80dd4a8fa4c" />
 
 ### 6.3. Después: Mitigación Activa, Contadores de Descarte y Tráfico Legítimo
 Repetición del ataque tras aplicar **uRPF** y **ACL Antispoofing** en `R-Edge-20240886`: los paquetes falsificados son bloqueados (incrementando los contadores de descarte), mientras el tráfico legítimo desde `PC1-User` continúa operando con normalidad.
+<img width="418" height="115" alt="Captura de pantalla 2026-12-09 093726" src="https://github.com/user-attachments/assets/10cddbfe-9899-4a43-bd6c-276fc4a73136" />
 
-![Comprobación de Descartes y Tráfico Legítimo Después](images/04-mitigacion-contadores-despues.png)
+<img width="1524" height="529" alt="imagen" src="https://github.com/user-attachments/assets/b6c52faf-b709-47f7-a6de-1f2ba41a38d3" />
+
 
 ---
 
 ## 7. Configuraciones de los Equipos de Red
 
-Los archivos de configuración completos y depurados de cada equipo de red se encuentran disponibles en la carpeta [`configs/`](configs/):
+Los archivos de configuración completos y depurados de cada equipo de red se encuentran disponibles en la carpeta
 
-* **Router de Borde (con uRPF y ACL Antispoofing):** [`configs/R-Edge-20240886.txt`](configs/R-Edge-20240886.txt)
-* **Router Core:** [`configs/R-Core-20240886.txt`](configs/R-Core-20240886.txt)
-* **Switch LAN:** [`configs/SW-20240886.txt`](configs/SW-20240886.txt)
 
 ---
 
