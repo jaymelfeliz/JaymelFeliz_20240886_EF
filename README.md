@@ -2,7 +2,6 @@
 
 * **Estudiante:** Jaymel Alfonso Feliz Feliz
 * **Matrícula:** 20240886
-* **Enlace del Video Demostrativo:** [Ver demostración completa en YouTube / Google Drive](https://TU-ENLACE-DEL-VIDEO-AQUI)
 
 ---
 
@@ -42,8 +41,6 @@ La arquitectura consta de dos dominios de red interconectados mediante dos enrut
 * **Segmento LAN Usuarios / Atacante (`10.8.10.0/24`):** Agrupa al usuario legítimo (`PC1-User`) y al nodo de pruebas (`Kali-Attacker`) conectados a través de `SW-20240886` hacia la interfaz de ingreso `FastEthernet0/0` de `R-Edge-20240886`.
 * **Enlace Inter-Router (`200.8.86.0/30`):** Enlace punto a punto entre `R-Edge-20240886` (`Fa1/0`) y `R-Core-20240886` (`Fa1/0`) con enrutamiento estático bidireccional.
 * **Segmento LAN Servidor Destino (`172.16.86.0/24`):** Aloja al servidor víctima (`SRV-Destino`) conectado a `FastEthernet0/0` de `R-Core-20240886`, donde se realiza la captura de paquetes en vivo mediante `tcpdump`.
-
-![Topología GNS3 - Jaymel Feliz 20240886](images/01-topologia-antes.png)
 
 ---
 
@@ -118,7 +115,7 @@ Repetición del ataque tras aplicar **uRPF** y **ACL Antispoofing** en `R-Edge-2
 
 ## 7. Configuraciones de los Equipos de Red
 
-Los archivos de configuración completos y depurados de cada equipo de red se encuentran disponibles en la carpeta
+LOS ARCHIVOS ESTAN ADJUNTOS AL DIRECTORIO.
 
 
 ---
