@@ -1,0 +1,47 @@
+version 15.3
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+
+hostname R-Core-20240886
+
+no aaa new-model
+no ip icmp rate-limit unreachable
+no ip domain lookup
+ip cef
+no ipv6 cef
+
+interface FastEthernet0/0
+ description LAN_SERVIDOR_DESTINO
+ ip address 172.16.86.1 255.255.255.0
+ duplex half
+
+interface FastEthernet1/0
+ description ENLACE_DESDE_R-EDGE
+ ip address 200.8.86.2 255.255.255.252
+ duplex auto
+ speed auto
+
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+
+ip route 10.8.10.0 255.255.255.0 200.8.86.1
+
+no cdp log mismatch duplex
+
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+ transport input all
+
+end

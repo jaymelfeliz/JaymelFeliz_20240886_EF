@@ -1,0 +1,53 @@
+version 15.3
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+
+hostname R-Edge-20240886
+
+no aaa new-model
+no ip icmp rate-limit unreachable
+no ip domain lookup
+ip cef
+no ipv6 cef
+
+interface FastEthernet0/0
+ description LAN_USUARIOS_Y_ATACANTE
+ ip address 10.8.10.1 255.255.255.0
+ ip access-group ACL_ANTISPOOF_LAN in
+ ip verify unicast source reachable-via rx
+ duplex half
+
+interface FastEthernet1/0
+ description ENLACE_HACIA_R-CORE
+ ip address 200.8.86.1 255.255.255.252
+ duplex auto
+ speed auto
+
+ip forward-protocol nd
+no ip http server
+no ip http secure-server
+
+ip route 172.16.86.0 255.255.255.0 200.8.86.2
+
+ip access-list extended ACL_ANTISPOOF_LAN
+ permit ip 10.8.10.0 0.0.0.255 any
+ deny   ip any any log
+
+no cdp log mismatch duplex
+
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+ transport input all
+
+end
